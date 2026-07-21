@@ -1,0 +1,46 @@
+<?php
+
+use Drupal\Core\Render\Markup;
+
+/**
+ * @file
+ * Provides Fundraise Up donation widget integration.
+ *
+ * The Fundraise Up widget script is injected globally so that any donation
+ * element on the site will trigger Fundraise Up actions.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Injects the Fundraise Up widget initialisation script into every page when
+ * an account ID is configured.
+ */
+function fundraiseup_page_attachments(array &$attachments): void {
+  $attachments['#cache']['tags'][] = 'config:fundraiseup.settings';
+
+  $account_id = \Drupal::config('fundraiseup.settings')->get('account_id');
+  if (!empty($account_id) && ctype_alnum($account_id)) {
+    // Markup::create() prevents Drupal from HTML-encoding characters like "<".
+    $script = Markup::create(
+      "(function(w,d,s,n,a){if(!w[n]){var l='call,catch,on,once,set,then,track,openCheckout'"
+      . ".split(','),i,o=function(n){return'function'==typeof n?o.l.push([arguments])&&o"
+      . ":function(){return o.l.push([n,arguments])&&o}},t=d.getElementsByTagName(s)[0],"
+      . "j=d.createElement(s);j.async=!0;j.src='https://cdn.fundraiseup.com/widget/'+a+'';"
+      . "t.parentNode.insertBefore(j,t);o.s=Date.now();o.v=5;o.h=w.location.href;o.l=[];"
+      . "for(i=0;i<8;i++)o[l[i]]=o(l[i]);w[n]=o}"
+      . "})(window,document,'script','FundraiseUp','" . $account_id . "');"
+    );
+
+    $attachments['#attached']['html_head'][] = [
+      [
+        '#type' => 'html_tag',
+        '#tag' => 'script',
+        '#value' => $script,
+        '#prefix' => "\n<!-- Fundraise Up: the new standard for online giving -->\n",
+        '#suffix' => "\n<!-- End Fundraise Up -->\n",
+      ],
+      'fundraiseup_widget',
+    ];
+  }
+}

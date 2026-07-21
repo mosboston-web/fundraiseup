@@ -1,0 +1,5 @@
+fundraiseup.settings:
+  title: 'Fundraise Up'
+  description: 'Configure the Fundraise Up donation widget integration.'
+  parent: system.admin_config_services
+  route_name: fundraiseup.settings

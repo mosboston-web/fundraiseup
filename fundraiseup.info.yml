@@ -1,0 +1,6 @@
+name: Fundraise Up Integration
+type: module
+description: Provides integration with Fundraise Up for embedded donation widgets.
+package: Other
+core_version_requirement: ^10 | ^11
+configure: fundraiseup.settings

@@ -1,0 +1,7 @@
+fundraiseup.settings:
+  path: '/admin/config/services/fundraiseup'
+  defaults:
+    _title: 'Fundraise Up Settings'
+    _form: '\Drupal\fundraiseup\Form\SettingsForm'
+  requirements:
+    _permission: 'administer site configuration'

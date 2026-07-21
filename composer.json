@@ -1,0 +1,8 @@
+{
+  "name": "mosboston-web/fundraiseup",
+  "type": "drupal-module",
+  "description": "Fundraise Up integration.",
+  "require": {
+    "drupal/core": "^10 || ^11"
+  }
+}
